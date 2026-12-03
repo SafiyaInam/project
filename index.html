@@ -1,20 +1,27 @@
-<html>
-<head>
-<script src="https://unpkg.com/meyda/dist/web/meyda.min.js"> 
-</script>
-<script src="script.js">
-</script>
-</head>
-<body>
-  <h1>Music Analyser</h1>
-<audio id="audio" controls>
-    <source src="song.mp3" type="audio/mpeg">
-</audio>
 
-<h2>Audio Volume</h2>
-<p id="volume">Waiting for audio...</p>
-<main>
-<h1>Click to play...</h1>
-</main>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Music Analyser</title>
+</head>
+
+<body>
+
+    <h1>Music Analyser</h1>
+
+    <audio id="audio" controls>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <h2>Audio Volume</h2>
+    <p id="volume">Waiting for audio...</p>
+
+    <!-- Load Meyda first -->
+    <script src="https://unpkg.com/meyda/dist/web/meyda.min.js"></script>
+
+    <!-- Then load your JavaScript -->
+    <script src="script.js"></script>
+
 </body>
 </html>
