@@ -1,32 +1,41 @@
-// Check whether Meyda has loaded
-if (typeof Meyda !== "undefined") {
-    console.log("Meyda is working!");
-} else {
-    console.log("Meyda has not loaded.");
-}
 const audio = document.getElementById("audio");
+const volumeDisplay = document.getElementById("volume");
 
-audio.addEventListener("play", async () => {
+let audioContext;
+let source;
+let analyzer;
 
-    const audioContext = new AudioContext();
+audio.addEventListener("play", async function () {
+
+    // Only create the audio system once
+    if (!audioContext) {
+
+        audioContext = new AudioContext();
+
+        // Connect the MP3 to the audio system
+        source = audioContext.createMediaElementSource(audio);
+
+        // Keep the music audible
+        source.connect(audioContext.destination);
+
+        // Set up Meyda
+        analyzer = Meyda.createMeydaAnalyzer({
+            audioContext: audioContext,
+            source: source,
+            bufferSize: 512,
+            featureExtractors: ["rms"],
+
+            callback: function(features) {
+                const volume = features.rms;
+
+                volumeDisplay.textContent =
+                    "Volume: " + volume.toFixed(3);
+            }
+        });
+
+        analyzer.start();
+    }
 
     await audioContext.resume();
 
-    const source = audioContext.createMediaElementSource(audio);
-
-    const analyser = Meyda.createMeydaAnalyzer({
-        audioContext: audioContext,
-        source: source,
-        bufferSize: 512,
-        featureExtractors: ["rms"],
-        callback: function(features) {
-
-            const volume = features.rms;
-
-            document.getElementById("volume").textContent =
-                "Volume: " + volume.toFixed(3);
-        }
-    });
-
-    analyser.start();
 });
