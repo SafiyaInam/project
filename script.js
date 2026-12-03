@@ -1,3 +1,4 @@
+
 const audio = document.getElementById("audio");
 const volumeDisplay = document.getElementById("volume");
 
@@ -14,27 +15,27 @@ audio.addEventListener("play", async function () {
 
         const source = audioContext.createMediaElementSource(audio);
 
-        // Connect audio to your speakers
         source.connect(audioContext.destination);
 
-        // Create Meyda analyser
         analyzer = Meyda.createMeydaAnalyzer({
             audioContext: audioContext,
             source: source,
             bufferSize: 512,
             featureExtractors: ["rms"],
 
-            callback: (features) => {
-                console.log("Volume:", features.rms);
+            callback: function(features) {
+
+                const volume = features.rms;
 
                 volumeDisplay.textContent =
-                    "Volume: " + features.rms.toFixed(3);
+                    "Volume: " + volume.toFixed(3);
+
+                console.log("Volume:", volume);
             }
         });
     }
 
     await audioContext.resume();
-
     analyzer.start();
 
 });
