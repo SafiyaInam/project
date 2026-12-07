@@ -47,6 +47,7 @@ audio.addEventListener("play", async function () {
 
                 // Store frequency information
                 spectrumData = features.amplitudeSpectrum;
+             console.log("Frequency data:", spectrumData);
             }
         });
     }
