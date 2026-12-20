@@ -81,9 +81,3 @@ function drawFrequencyBars(ctx, data, start, end) {
         );
     }
 }
-
-
-    requestAnimationFrame(animate);
-}
-
-animate();
