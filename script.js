@@ -1,5 +1,3 @@
-console.log("SCRIPT IS RUNNING");
-
 const audio = document.getElementById("audio");
 const volumeDisplay = document.getElementById("volume");
 
