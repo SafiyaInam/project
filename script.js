@@ -11,6 +11,16 @@ const bassCtx = bassCanvas.getContext("2d");
 const midCtx = midCanvas.getContext("2d");
 const trebleCtx = trebleCanvas.getContext("2d");
 
+const sampleRate = audioContext.sampleRate;
+const frequencyResolution = sampleRate / 2048;
+
+const bassEnd = Math.floor(250 / frequencyResolution);
+const midEnd = Math.floor(4000 / frequencyResolution);
+
+drawFrequencyBars(bassCtx, spectrumData, 0, bassEnd);
+drawFrequencyBars(midCtx, spectrumData, bassEnd, midEnd);
+drawFrequencyBars(trebleCtx, spectrumData, midEnd, spectrumData.length);
+
 let audioContext;
 let analyzer;
 let spectrumData = [];
