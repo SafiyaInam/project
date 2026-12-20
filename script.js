@@ -17,9 +17,11 @@ const frequencyResolution = sampleRate / 2048;
 const bassEnd = Math.floor(250 / frequencyResolution);
 const midEnd = Math.floor(4000 / frequencyResolution);
 
-drawFrequencyBars(bassCtx, spectrumData, 0, bassEnd);
-drawFrequencyBars(midCtx, spectrumData, bassEnd, midEnd);
-drawFrequencyBars(trebleCtx, spectrumData, midEnd, spectrumData.length);
+const third = Math.floor(spectrumData.length / 3);
+
+drawFrequencyBars(bassCtx, spectrumData, 0, third);
+drawFrequencyBars(midCtx, spectrumData, third, third * 2);
+drawFrequencyBars(trebleCtx, spectrumData, third * 2, spectrumData.length);
 
 let audioContext;
 let analyzer;
