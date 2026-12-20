@@ -1,35 +1,31 @@
-
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Music Analyser</title>
-    <link rel="stylesheet" href="style.css">
-</head>
+    <head>
+        <meta charset="UTF-8">
+        <title>Audio Analyser</title>
+        <link rel="stylesheet" href="style.css">        
+    </head>
 
-<body>
+    <body>
+        <h1>Audio Analyser</h1>
+        <audio id="audio" controls>
+            <source src="song.mp3" type="audio/mpeg">
+        </audio>    
 
-    <h1>Music Analyser</h1>
+        <h2>Audio Volume</h2>
+        <p id="volume"></p>
+        <h2>Frequency Analysis</h2>
+        
+        <h3>Bass</h3>
+        <canvas id="BassCanvas" width="1200" height="200"></canvas>
 
-    <audio id="audio" controls>
-        <source src="song.mp3" type="audio/mpeg">
-    </audio>
+        <h3>Mids</h3>
+        <canvas id="MidsCanvas" width="1200" height="200"></canvas>
 
-    <h2>Audio Volume</h2>
-    <p id="volume">Waiting for audio...</p>
+        <h3>Treble</h3>
+        <canvas id="TrebleCanvas" width="1200" height="200"></canvas>
 
-    <h2>Frequency Analysis</h2>
-    
-    <h3>Bass</h3>
-    <canvas id="bassCanvas" width="900" height="120"></canvas>
-
-    <h3>Mids</h3>
-    <canvas id="midCanvas" width="900" height="120"></canvas>
-
-    <h3>Treble</h3>
-    <canvas id="trebleCanvas" width="900" height="120"></canvas>
-    <script src="https://unpkg.com/meyda/dist/web/meyda.min.js"></script>
-    <script src="script.js"></script>
-
-</body>
+        <script type="text/javascript" src="https://unpkg.com/meyda@<VERSION>/dist/web/meyda.min.js">
+            <script src="script.js"></script>
+    </body>
 </html>
