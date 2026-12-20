@@ -132,5 +132,9 @@ function drawVisualiser() {
 
 // Start the animation
 drawVisualiser();
-
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+f (spectrumData.length === 0) {
+    requestAnimationFrame(drawVisualiser);
+    return;
+}
 
