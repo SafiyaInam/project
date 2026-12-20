@@ -7,6 +7,10 @@ const BassCanvas = document.getElementById("BassCanvas");
 const MidCanvas = document.getElementById("MidCanvas");
 const TrebleCanvas = document.getElementById("TrebleCanvas");
 
+console.log(BassCanvas);
+console.log(MidCanvas);
+console.log(TrebleCanvas);
+
 const BassCtx = BassCanvas.getContext("2d");
 const MidCtx = MidCanvas.getContext("2d");
 const TrebleCtx = TrebleCanvas.getContext("2d");
