@@ -38,6 +38,7 @@ audio.addEventListener("play", async function () {
                     "Volume: " + features.rms.toFixed(3);
 
                 spectrumData = features.amplitudeSpectrum;
+                console.log("Spectrum data:", features.amplitudeSpectrum);
             }
         });
     }
