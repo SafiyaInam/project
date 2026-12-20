@@ -82,14 +82,6 @@ function drawFrequencyBars(ctx, data, start, end) {
     }
 }
 
-function animate() {
-    if (spectrumData.length > 0) {
-        const third = Math.floor(spectrumData.length / 3);
-
-        drawFrequencyBars(bassCtx, spectrumData, 0, third);
-        drawFrequencyBars(midCtx, spectrumData, third, third * 2);
-        drawFrequencyBars(trebleCtx, spectrumData, third * 2, spectrumData.length);
-    }
 
     requestAnimationFrame(animate);
 }
