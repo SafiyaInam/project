@@ -3,13 +3,13 @@ console.log("SCRIPT IS RUNNING");
 const audio = document.getElementById("audio");
 const volumeDisplay = document.getElementById("volume");
 
-const bassCanvas = document.getElementById("bassCanvas");
-const midCanvas = document.getElementById("midCanvas");
-const trebleCanvas = document.getElementById("trebleCanvas");
+const BassCanvas = document.getElementById("BassCanvas");
+const MidCanvas = document.getElementById("MidCanvas");
+const TrebleCanvas = document.getElementById("TrebleCanvas");
 
-const bassCtx = bassCanvas.getContext("2d");
-const midCtx = midCanvas.getContext("2d");
-const trebleCtx = trebleCanvas.getContext("2d");
+const BassCtx = BassCanvas.getContext("2d");
+const MidCtx = MidCanvas.getContext("2d");
+const TrebleCtx = TrebleCanvas.getContext("2d");
 
 let audioContext;
 let analyzer;
