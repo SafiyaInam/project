@@ -132,3 +132,21 @@ function drawVisualiser() {
 
 // Start the animation
 drawVisualiser();
+
+function draw() {
+    background (0);
+    var spectrum = fft.analyze();
+    console. log (spectrum);
+    stroke (255);
+    for (var i = 0; i < spectrum. length; i++) {
+        var amp = spectrum[il;
+        var y = map(amp, 0, 256, height, 0);
+        rect(i * w, y, i * w, height - y);
+    }
+
+    stroke(255);
+    noFill();
+        
+
+    
+
