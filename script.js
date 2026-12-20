@@ -3,17 +3,13 @@ console.log("SCRIPT IS RUNNING");
 const audio = document.getElementById("audio");
 const volumeDisplay = document.getElementById("volume");
 
-const BassCanvas = document.getElementById("BassCanvas");
-const MidCanvas = document.getElementById("MidCanvas");
-const TrebleCanvas = document.getElementById("TrebleCanvas");
+const bassCanvas = document.getElementById("bassCanvas");
+const midCanvas = document.getElementById("midCanvas");
+const trebleCanvas = document.getElementById("trebleCanvas");
 
-console.log(BassCanvas);
-console.log(MidCanvas);
-console.log(TrebleCanvas);
-
-const BassCtx = BassCanvas.getContext("2d");
-const MidCtx = MidCanvas.getContext("2d");
-const TrebleCtx = TrebleCanvas.getContext("2d");
+const bassCtx = bassCanvas.getContext("2d");
+const midCtx = midCanvas.getContext("2d");
+const trebleCtx = trebleCanvas.getContext("2d");
 
 let audioContext;
 let analyzer;
@@ -89,9 +85,9 @@ function animate() {
     if (spectrumData.length > 0) {
         const third = Math.floor(spectrumData.length / 3);
 
-        drawFrequencyBars(BassCtx, spectrumData, 0, third);
-        drawFrequencyBars(MidCtx, spectrumData, third, third * 2);
-        drawFrequencyBars(TrebleCtx, spectrumData, third * 2, spectrumData.length);
+        drawFrequencyBars(bassCtx, spectrumData, 0, third);
+        drawFrequencyBars(midCtx, spectrumData, third, third * 2);
+        drawFrequencyBars(trebleCtx, spectrumData, third * 2, spectrumData.length);
     }
 
     requestAnimationFrame(animate);
