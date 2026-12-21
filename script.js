@@ -96,6 +96,17 @@ function animate() {
 
 animate();
 
+const newAudioInp = document.getElementById("new-audio");
+
+newAudioInp.addEventListener("change", function () {
+    const file = newAudioInp.files[0];
+
+    if (file) {
+        audio.src = URL.createObjectURL(file);
+        audio.load();
+        audio.play();
+    }
+});
     let newAudioInp = document.getElementById("new-audio")
     let audioConrollerIcon = document.querySelector(".fa-play")
         
