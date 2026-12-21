@@ -110,4 +110,4 @@ animate();
                 }else{
                     audioConrollerIcon.classList.add("fa-play")
                         audioConrollerIcon.classList.remove("fa-pause")
-                } it doesnt seem to be connecting to the css
+                } 
