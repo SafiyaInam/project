@@ -107,18 +107,3 @@ newAudioInp.addEventListener("change", function () {
         audio.play();
     }
 });
-    let newAudioInp = document.getElementById("new-audio")
-    let audioConrollerIcon = document.querySelector(".fa-play")
-        
-    newAudioInp.addEventListener("change",()=>{
-        let newMusic = document.createElement("audio")
-            newMusic.src = URL.create0bjectURL(newAudioInp,files[©])
-                audioConrollerIcon. addEventListener ("click", ()=>(
-                    if (audioConrollerIcon.classList.contains("fa-play")) {
-                    audioConrollerIcon.classList.remove("fa-play")
-                        audioConrollerIcon.classList.add ("fa-pause")
-                            newMusic. play()
-                }else{
-                    audioConrollerIcon.classList.add("fa-play")
-                        audioConrollerIcon.classList.remove("fa-pause")
-                } 
