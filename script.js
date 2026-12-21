@@ -1,5 +1,3 @@
-console.log("SCRIPT IS RUNNING");
-
 const audio = document.getElementById("audio");
 const volumeDisplay = document.getElementById("volume");
 
@@ -96,3 +94,27 @@ function animate() {
 
 animate();
 
+let newAudioInp = document.getElementById("new-audio");
+
+newAudioInp.addEventListener("change", () => {
+    let file = newAudioInp.files[0];
+
+    if (file) {
+        audio.src = URL.createObjectURL(file);
+        audio.load();
+    }
+});
+
+const playButton = document.querySelector(".audio-controller i");
+
+playButton.addEventListener("click", () => {
+    if (audio.paused) {
+        audio.play();
+        playButton.classList.remove("fa-play");
+        playButton.classList.add("fa-pause");
+    } else {
+        audio.pause();
+        playButton.classList.remove("fa-pause");
+        playButton.classList.add("fa-play");
+    }
+});
