@@ -3,5 +3,5 @@ An interactive audio analyser that allows users to play music, upload their own 
 
 How to use:
 - Open the site through Settings -> Pages -> Visit Site. 
-- Play the example audio or upload your own audio file ensuring it's saved as an mp3 format.
+- Play the example audio or upload your own audio file ensuring it's saved in an mp3 format.
 - Click play on either play button and watch the analyser display audio volume and frequency visualisations.
