@@ -32,18 +32,18 @@ audio.addEventListener("play", async function () {
             featureExtractors: ["rms", "amplitudeSpectrum"],
 
             callback: function (features) {
-                volumeDisplay.textContent =
-                    "Volume: " + features.rms.toFixed(3);
+                volumeDisplay.textContent = 
+                "Volume: " + features.rms.toFixed(3);
 
                 spectrumData = features.amplitudeSpectrum;
-                console.log("Spectrum data:", features.amplitudeSpectrum);
+                console.log("Spectrum data:", features.amplitudeSpectrum);                
             }
         });
     }
 
     await audioContext.resume();
     analyzer.start();
-});
+    });
 
 function drawFrequencyBars(ctx, data, start, end) {
     ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
@@ -78,7 +78,7 @@ function drawFrequencyBars(ctx, data, start, end) {
             height
         );
     }
-} 
+}
 
 function animate() {
     if (spectrumData.length > 0) {
